@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <title>Sisott Pre-Order Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">SISOTT STORE</div>
+    </nav>
+
+    <section class="gallery">
+        <h2>Our Collection</h2>
+        <div class="grid">
+            <div class="item">
+                <img src="shirt1.jpg" alt="Design">
+                <p>Cyber-Net Tee</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="order-form">
+        <h2>Place Your Order</h2>
+        <form action="https://api.telegram.org/bot[8837702231:AAFTBDZ8_UifByT_aJNG71RhyvLWElLqC2Y]/sendMessage?chat_id=[8289119599]&text=New_Order_Received" method="POST">
+    <button type="submit">Submit Order</button>
+</form>
+    </section>
+    <script>
+    document.querySelector('form').addEventListener('submit', function(e) {
+        e.preventDefault(); // ဒါက Page အသစ်မပွင့်အောင် တားပေးတာပါ
+        
+        let formData = new FormData(this);
+        let message = `New Order: Name: ${formData.get('name')}, Phone: ${formData.get('phone')}`;
+        let token = "YOUR_BOT_TOKEN";
+        let chat_id = "YOUR_CHAT_ID";
+        
+        fetch(`https://api.telegram.org/bot${token}/sendMessage?chat_id=${chat_id}&text=${encodeURIComponent(message)}`)
+        .then(() => alert("Order အောင်မြင်စွာ တင်ပြီးပါပြီ!"))
+        .catch(() => alert("Error ဖြစ်သွားပါပြီ၊ ပြန်ကြိုးစားပေးပါ။"));
+    });
+</script>
+</body>
+</html>
